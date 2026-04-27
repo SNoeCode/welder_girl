@@ -1,49 +1,58 @@
-export default function AIBuddy({
-  styles,
-  chatLog,
-  chatInput,
-  setChatInput,
-  sendChat
-}) {
+import { useState, useRef, useEffect } from "react";
+import { getAIResponse } from "../data/index.js";
+
+const QUICK_PROMPTS = ["What PPE do I need?", "Explain MIG welding", "Welding math help", "Weld defects", "Cert test tips", "Week 1 safety"];
+
+export default function AIBuddy() {
+  const [log, setLog] = useState([
+    { role: "ai", text: "Hey! I'm your WeldPro AI buddy — trained on welding safety, processes, math, and TCAT curriculum. Ask me anything. What do you want to learn first? 🔥" },
+  ]);
+  const [input, setInput] = useState("");
+  const bottomRef = useRef(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [log]);
+
+  const send = () => {
+    if (!input.trim()) return;
+    const msg = input.trim();
+    setLog(l => [...l, { role: "user", text: msg }]);
+    setInput("");
+    setTimeout(() => {
+      setLog(l => [...l, { role: "ai", text: getAIResponse(msg) }]);
+    }, 600);
+  };
+
   return (
     <div>
-      <p style={styles.sectionTitle}>🤖 AI Welder Buddy</p>
+      <p className="section-title">🤖 AI Welder Buddy</p>
 
-      <div style={{ display: "flex", flexDirection: "column", minHeight: 400, maxHeight: 500, overflowY: "auto", marginBottom: 16 }}>
-        {chatLog.map((msg, i) => (
-          <div key={i} style={{ display: "flex", justifyContent: msg.role === "ai" ? "flex-start" : "flex-end" }}>
-            <div style={styles.chatBubble(msg.role)}>
-              {msg.role === "ai" && (
-                <span style={{ color: "#ff6b00", fontWeight: 800, fontSize: 11, letterSpacing: 1 }}>
-                  ⚡ WELDPRO AI  
-                </span>
-              )}
-              {msg.text}
-            </div>
+      <div className="chat-window">
+        {log.map((msg, i) => (
+          <div key={i} className={`chat-bubble chat-${msg.role}`}>
+            {msg.role === "ai" && <span className="ai-label">⚡ WELDPRO  </span>}
+            {msg.text}
           </div>
         ))}
+        <div ref={bottomRef} />
       </div>
 
-      <div style={{ display: "flex", gap: 8 }}>
+      <div className="chat-input-row">
         <input
-          style={{ ...styles.input, flex: 1 }}
+          className="search-input"
+          style={{ flex: 1 }}
           placeholder="Ask anything about welding..."
-          value={chatInput}
-          onChange={e => setChatInput(e.target.value)}
-          onKeyDown={e => e.key === "Enter" && sendChat()}
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          onKeyDown={e => e.key === "Enter" && send()}
         />
-        <button style={styles.btn} onClick={sendChat}>➤</button>
+        <button className="btn-send" onClick={send}>➤</button>
       </div>
 
-      <div style={{ marginTop: 12, display: "flex", flexWrap: "wrap", gap: 6 }}>
-        {["What PPE do I need?", "Explain MIG welding", "Welding math help", "Safety checklist"].map(q => (
-          <button
-            key={q}
-            style={{ ...styles.btnOutline, fontSize: 11, padding: "5px 10px" }}
-            onClick={() => setChatInput(q)}
-          >
-            {q}
-          </button>
+      <div className="quick-prompts">
+        {QUICK_PROMPTS.map(q => (
+          <button key={q} className="quick-btn" onClick={() => setInput(q)}>{q}</button>
         ))}
       </div>
     </div>

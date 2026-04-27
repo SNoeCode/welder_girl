@@ -1,38 +1,37 @@
-export default function Terms({
-  styles,
-  terms,
-  expandedTerm,
-  setExpandedTerm
-}) {
+import { useState } from "react";
+import { terms } from "../data/index.js";
+
+export default function Terms() {
+  const [expanded, setExpanded] = useState(null);
+  const [search, setSearch] = useState("");
+
+  const filtered = terms.filter(t =>
+    t.term.toLowerCase().includes(search.toLowerCase()) ||
+    t.def.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <div>
-      <p style={styles.sectionTitle}>📖 Welding Glossary</p>
-
+      <p className="section-title">📖 Welding Glossary</p>
       <input
-        style={{ ...styles.input, marginBottom: 14 }}
+        className="search-input"
         placeholder="🔍  Search terms..."
+        value={search}
+        onChange={e => setSearch(e.target.value)}
       />
+      <div className="term-count">{filtered.length} terms</div>
 
-      {terms.map((t, i) => (
+      {filtered.map((t, i) => (
         <div
           key={i}
-          style={{
-            ...styles.card,
-            cursor: "pointer",
-            borderColor: expandedTerm === i ? "#ff6b00" : "#2a2a2a"
-          }}
-          onClick={() => setExpandedTerm(expandedTerm === i ? null : i)}
+          className={`card expandable${expanded === i ? " expanded" : ""}`}
+          onClick={() => setExpanded(expanded === i ? null : i)}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontWeight: 800, fontSize: 16, color: "#ff8c44" }}>{t.term}</span>
-            <span style={{ color: "#ff6b00" }}>{expandedTerm === i ? "▲" : "▼"}</span>
+          <div className="card-header-row">
+            <span className="term-name">{t.term}</span>
+            <span className="expand-arrow">{expanded === i ? "▲" : "▼"}</span>
           </div>
-
-          {expandedTerm === i && (
-            <p style={{ margin: "10px 0 0", fontSize: 14, color: "#c8b8a8", lineHeight: 1.6 }}>
-              {t.def}
-            </p>
-          )}
+          {expanded === i && <p className="card-desc">{t.def}</p>}
         </div>
       ))}
     </div>

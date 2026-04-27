@@ -17,8 +17,16 @@ const NAV = [
   { id: 'quiz',       icon: '✅', label: 'Quiz' },
 ]
 
-const SCREENS = { home: Home, curriculum: Curriculum, safety: Safety,
-  terms: Terms, quiz: Quiz, math: MathGuide, checklist: Checklist, ai: AIBuddy }
+const SCREENS = {
+  home: Home,
+  curriculum: Curriculum,
+  safety: Safety,
+  terms: Terms,
+  quiz: Quiz,
+  math: MathGuide,
+  checklist: Checklist,
+  ai: AIBuddy,
+}
 
 export default function App() {
   const [tab, setTab] = useState('home')
@@ -26,27 +34,32 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="app-header">
-        <div>
-          <h1 className="app-title">⚡ WeldPro</h1>
-          <p className="app-sub">TCAT Union County · Welding Tech · May 4th</p>
+      <div className="header">
+        <div className="header-inner">
+          <div>
+            <h1 className="header-title">⚡ WeldPro</h1>
+            <p className="header-sub">TCAT Union County · Welding Tech · May 4th</p>
+          </div>
+          <span className="badge">🔥 Beginner Mode</span>
         </div>
-        <span className="badge">🔥 Beginner Mode</span>
-      </header>
+      </div>
 
-      <main className="app-main">
+      <div className="screen">
         <Screen navigate={setTab} />
-      </main>
+      </div>
 
-      <nav className="app-nav">
+      <div className="bottom-nav">
         {NAV.map(item => (
-          <button key={item.id} className={`nav-item ${tab === item.id ? 'active' : ''}`}
-            onClick={() => setTab(item.id)}>
+          <button
+            key={item.id}
+            className={`nav-item${tab === item.id ? ' active' : ''}`}
+            onClick={() => setTab(item.id)}
+          >
             <span className="nav-icon">{item.icon}</span>
             <span className="nav-label">{item.label}</span>
           </button>
         ))}
-      </nav>
+      </div>
     </div>
   )
 }
