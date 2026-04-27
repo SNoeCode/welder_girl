@@ -1,0 +1,31 @@
+/* WeldPro - Industrial Dark Theme */
+:root {
+  --orange: #ff6b00;
+  --orange-dim: #ff6b0033;
+  --bg: #0a0a0b;
+  --bg2: #141414;
+  --bg3: #1a0d00;
+  --border: #2a2a2a;
+  --border-orange: #ff6b0055;
+  --text: #f0e6d3;
+  --text-dim: #a0826a;
+  --red: #ff4444;
+  --green: #44aa44;
+  --blue: #44aaff;
+  --font-head: 'Barlow Condensed', Impact, sans-serif;
+  --font-body: 'Barlow', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.app { max-width: 430px; margin: 0 auto; min-height: 100vh; position: relative; padding-bottom: 80px; }
+.app-header { background: linear-gradient(135deg,#1a0a00,#2d1200,#1a0a00); border-bottom: 2px solid var(--orange); padding: 14px 20px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+.app-title { font-family: var(--font-head); font-size: 28px; font-weight: 900; color: var(--orange); letter-spacing: 3px; text-transform: uppercase; }
+.app-sub { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; margin-top: 2px; text-transform: uppercase; }
+.badge { background: var(--orange-dim); border: 1px solid var(--orange); border-radius: 4px; padding: 3px 10px; font-size: 11px; color: var(--orange); font-weight: 700; font-family: var(--font-head); white-space: nowrap; }
+.app-main { padding: 20px 16px; }
+.app-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; background: #0f0f0f; border-top: 2px solid var(--orange); display: flex; justify-content: space-around; padding: 8px 0 16px; z-index: 200; }
+.nav-item { background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: 0.4; transition: opacity 0.2s; color: var(--orange); }
+.nav-item.active { opacity: 1; }
+.nav-icon { font-size: 22px; }
+.nav-label { font-size: 9px; font-family: var(--font-head); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--orange); }
+.section-title { font-family: var(--font-head); font-size: 20px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); border-left: 4px solid var(--orange); padding-left: 10px; margin-bottom: 16px; }
