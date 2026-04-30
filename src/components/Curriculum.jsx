@@ -7,7 +7,7 @@ export default function Curriculum({ navigate }) {
   return (
     <div>
       <p className="section-title">📋 18-Week Curriculum</p>
-      <div className="info-banner">✓ TCAT Welding Technology — Union County. Based on <strong>Jeffus: Welding Principles &amp; Applications, 8th Ed.</strong> Tap any week to expand topics + study tips.</div>
+      <div className="info-banner">✓ TCAT Welding Technology — Union County. Based on <strong>Jeffus: Welding Principles &amp; Applications, 9th Ed.</strong> Tap any week to expand topics + study tips.</div>
 
       {weeklyUnits.map((unit, i) => (
         <div
@@ -27,7 +27,7 @@ export default function Curriculum({ navigate }) {
             <div className="card-body">
               {unit.chapters && (
                 <div style={{ fontSize: 12, color: "#888", marginBottom: 8 }}>
-                  📖 <strong>Textbook:</strong> {unit.chapters} — Jeffus 8th Ed.
+                  📖 <strong>Textbook:</strong> {unit.chapters} — Jeffus 9th Ed.
                 </div>
               )}
               {unit.topics.map((t, j) => (
