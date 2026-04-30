@@ -11,7 +11,10 @@ export default function Checklist() {
 
   return (
     <div>
-      <p className="section-title">🧰 Supplies & Day 1 Checklist</p>
+      <p className="section-title">🧰 TCAT Supply & Tool Checklist</p>
+      <p style={{ fontSize: 13, color: "#888", marginBottom: 12 }}>
+        From the official TCAT Knoxville cost sheet — Summer 2026. All costs outside tuition/fees are estimates and subject to change.
+      </p>
 
       {checklist.map((cat, ci) => {
         const total = cat.items.length;
