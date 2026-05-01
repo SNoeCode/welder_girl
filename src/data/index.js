@@ -61,7 +61,7 @@ export const weeklyUnits = [
   {
     week: "Week 10–12",
     title: "MIG / GMAW Welding",
-    chapters: "Jeffus Ch. 10–11",
+    chapters: "Jeffus Ch. 10–15",
     topics: [
       "GMAW equipment setup & operation (Ch. 10)",
       "Wire feed speed & voltage relationship (Ch. 10)",
@@ -69,14 +69,17 @@ export const weeklyUnits = [
       "Push vs pull technique (Ch. 11)",
       "Flat, horizontal, vertical & overhead positions (Ch. 11)",
       "Common defects & corrective actions (Ch. 11)",
-      "Flux Cored Arc Welding (FCAW) intro (Ch. 12–13)",
+      "FCAW equipment setup & operation (Ch. 12)",
+      "Flux Cored Arc Welding technique (Ch. 13)",
+      "GMAW & FCAW pipe welding (Ch. 14)",
+      "AWS SENSE certification prep — GMAW/FCAW (Ch. 15)",
     ],
     tip: "MIG = 'hot glue gun of welding.' Listen for the sizzling bacon sound — that's your target.",
   },
   {
     week: "Week 13–15",
     title: "TIG / GTAW Welding",
-    chapters: "Jeffus Ch. 16–17",
+    chapters: "Jeffus Ch. 16–19",
     topics: [
       "GTAW equipment, setup & filler metals (Ch. 16)",
       "Tungsten prep: 2% thoriated or ceriated (Ch. 16)",
@@ -86,6 +89,7 @@ export const weeklyUnits = [
       "Aluminum welding — AC current, balled tungsten (Ch. 17)",
       "Stainless steel technique (Ch. 17)",
       "GTAW pipe welding (Ch. 18)",
+      "AWS SENSE certification prep — GTAW plate & pipe (Ch. 19)",
     ],
     tip: "TIG is the hardest process. Both hands + foot pedal. Slow down, breathe, watch the puddle.",
   },
@@ -107,11 +111,14 @@ export const weeklyUnits = [
   {
     week: "Week 18",
     title: "Final Projects & Certification Prep",
-    chapters: "Jeffus Ch. 24–25",
+    chapters: "Jeffus Ch. 24–28",
     topics: [
       "Welding codes & standards — AWS D1.1 (Ch. 24)",
       "Visual inspection criteria (Ch. 25)",
       "Testing & inspection methods — bend, tensile, macro (Ch. 25)",
+      "Welding metallurgy — grain structure & heat effects (Ch. 26)",
+      "Weldability of metals — steel, aluminum, stainless (Ch. 27)",
+      "Filler metal selection (Ch. 28)",
       "Certification test positions: 1G, 2G, 3G, 4G (Ch. 6 / 15 / 19)",
       "Portfolio & final project completion",
       "Written exam review",
@@ -217,7 +224,9 @@ export const checklist = [
     category: "📚 Books & Supplies — Est. $305",
     items: [
       "Cengage Unlimited 12 Month (ISBN: 9780357700044) — $305.00 (required by school)",
-      "💡 Budget option: Jeffus 'Welding: Principles & Applications' 8th Ed — ~$42–$77 used (ISBN: 9781305494695)",
+      "📖 Textbook inside: Jeffus 'Welding: Principles & Applications' 9th Ed (ISBN: 9780357377659)",
+      "💡 Free option: Borrow 7th Ed on Internet Archive — archive.org (free account required)",
+      "💡 Budget option: 8th Ed used copies — ~$42–$77 (ISBN: 9781305494695, same core content)",
       "Computer + internet connection (for coursework outside class)",
     ],
   },
